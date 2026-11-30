@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "_f20",
+  "version": "${version}",
+  "name": "_f20",
+  "description": "Client-side player list and visible equipment viewer.",
+  "authors": ["Dotbhai"],
+  "environment": "client",
+  "entrypoints": { "client": ["com.dotbhai.f20.F20Client"] },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
