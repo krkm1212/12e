@@ -15,13 +15,13 @@ public final class PlayerListScreen extends Screen {
         var connection = Minecraft.getInstance().getConnection();
         if (connection != null) {
             var players = connection.getOnlinePlayers().stream()
-                .sorted(Comparator.comparing(p -> p.getProfile().getName(), String.CASE_INSENSITIVE_ORDER))
+                .sorted(Comparator.comparing(p -> p.getProfile().name(), String.CASE_INSENSITIVE_ORDER))
                 .toList();
             int shown = Math.min(players.size(), 10);
             for (int i = 0; i < shown; i++) {
                 PlayerInfo info = players.get(i);
-                this.addRenderableWidget(Button.builder(Component.literal(info.getProfile().getName()),
-                    button -> Minecraft.getInstance().setScreen(new PlayerEquipmentScreen(info.getProfile().getId())))
+                this.addRenderableWidget(Button.builder(Component.literal(info.getProfile().name()),
+                    button -> Minecraft.getInstance().setScreen(new PlayerEquipmentScreen(info.getProfile().id())))
                     .bounds(left, 48 + i * 24, 300, 20).build());
             }
         }
