@@ -30,8 +30,8 @@ public final class PlayerEquipmentScreen extends Screen {
         Player target = minecraft.level == null ? null : minecraft.level.getPlayerByUUID(playerId);
         String playerName = minecraft.getConnection() == null ? "Player" :
             minecraft.getConnection().getOnlinePlayers().stream()
-                .filter(info -> info.getProfile().getId().equals(playerId))
-                .map(info -> info.getProfile().getName()).findFirst().orElse("Player");
+                .filter(info -> info.getProfile().id().equals(playerId))
+                .map(info -> info.getProfile().name()).findFirst().orElse("Player");
         graphics.drawCenteredString(this.font, playerName, this.width / 2, 24, 0xFFFFFF);
         graphics.drawCenteredString(this.font, "Only equipment synchronized by the server is visible.",
             this.width / 2, 44, 0xAAAAAA);
@@ -51,7 +51,7 @@ public final class PlayerEquipmentScreen extends Screen {
             }
         }
         graphics.drawCenteredString(this.font,
-            "A client mod cannot read another player's private inventory on a server.",
+            "Private inventory contents require server-side permission/data.",
             this.width / 2, this.height - 62, 0xFFCC66);
         super.render(graphics, mouseX, mouseY, delta);
     }
